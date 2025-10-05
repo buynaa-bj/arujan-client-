@@ -1,39 +1,63 @@
 "use client";
-import React, { useState } from 'react'
+import React, { useState } from "react";
+import {
+  FaCar,
+  FaPaperPlane,
+  FaGlobe,
+  FaPlane,
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaWhatsapp,
+  FaInstagram,
+  FaArrowRight,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaCcMastercard,
+  FaCcVisa,
+  FaCcPaypal,
+  FaApplePay,
+  FaChevronUp,
+} from "react-icons/fa";
 
 export const Footer = () => {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState("");
 
   const handleSubscribe = (e) => {
-    e.preventDefault()
-    console.log('Subscribed with email:', email)
-    setEmail('')
-  }
+    e.preventDefault();
+    console.log("Subscribed with email:", email);
+    setEmail("");
+  };
 
   const quickLinks = [
-    'Home',
-    'About us', 
-    'Our Service',
-    'Terms of Service',
-    'Tour Booking Now'
-  ]
+    "Home",
+    "About us",
+    "Our Service",
+    "Terms of Service",
+    "Tour Booking Now",
+  ];
 
   const instagramPosts = [
-    { id: 1, title: 'Eiffel Tower', type: 'landmark' },
-    { id: 2, title: 'Beach Scene', type: 'beach' },
-    { id: 3, title: 'Boat View', type: 'water' },
-    { id: 4, title: 'Family Beach', type: 'family' },
-    { id: 5, title: 'City View', type: 'city' },
-    { id: 6, title: 'Modern Building', type: 'architecture' }
-  ]
+    { id: 1, title: "Eiffel Tower", type: "landmark" },
+    { id: 2, title: "Beach Scene", type: "beach" },
+    { id: 3, title: "Boat View", type: "water" },
+    { id: 4, title: "Family Beach", type: "family" },
+    { id: 5, title: "City View", type: "city" },
+    { id: 6, title: "Modern Building", type: "architecture" },
+  ];
 
   return (
     <footer className="footer">
       {/* Newsletter Section */}
       <div className="newsletter-section">
         <div className="newsletter-content">
-          <div className="car-icon">🚗</div>
-          <h2 className="newsletter-title">Get Updated The Latest Newsletter</h2>
+          <div className="car-icon">
+            <FaCar />
+          </div>
+          <h2 className="newsletter-title">
+            Get Updated The Latest Newsletter
+          </h2>
           <form className="newsletter-form" onSubmit={handleSubscribe}>
             <input
               type="email"
@@ -44,7 +68,9 @@ export const Footer = () => {
             />
             <button type="submit" className="subscribe-btn">
               <span>Subscribe Now</span>
-              <div className="paper-plane-icon">✈️</div>
+              <div className="paper-plane-icon">
+                <FaPaperPlane />
+              </div>
             </button>
           </form>
         </div>
@@ -57,8 +83,12 @@ export const Footer = () => {
           <div className="footer-column company-info">
             <div className="logo-section">
               <div className="logo">
-                <div className="globe-icon">🌍</div>
-                <div className="airplane-icon">✈️</div>
+                <div className="globe-icon">
+                  <FaGlobe />
+                </div>
+                <div className="airplane-icon">
+                  <FaPlane />
+                </div>
               </div>
               <div className="logo-text">
                 <h3>Tourm</h3>
@@ -66,15 +96,25 @@ export const Footer = () => {
               </div>
             </div>
             <p className="company-description">
-              Rapidiously myocardinate cross-platform intellectual capital model. 
-              Appropriately create interactive infrastructures
+              Rapidiously myocardinate cross-platform intellectual capital
+              model. Appropriately create interactive infrastructures
             </p>
             <div className="social-icons">
-              <div className="social-icon facebook">📘</div>
-              <div className="social-icon twitter">🐦</div>
-              <div className="social-icon linkedin">💼</div>
-              <div className="social-icon whatsapp">💬</div>
-              <div className="social-icon instagram">📷</div>
+              <div className="social-icon facebook">
+                <FaFacebookF />
+              </div>
+              <div className="social-icon twitter">
+                <FaTwitter />
+              </div>
+              <div className="social-icon linkedin">
+                <FaLinkedinIn />
+              </div>
+              <div className="social-icon whatsapp">
+                <FaWhatsapp />
+              </div>
+              <div className="social-icon instagram">
+                <FaInstagram />
+              </div>
             </div>
             <div className="blue-dot"></div>
           </div>
@@ -85,8 +125,12 @@ export const Footer = () => {
             <ul className="links-list">
               {quickLinks.map((link, index) => (
                 <li key={index} className="link-item">
-                  <span className="arrow-icon">→</span>
-                  <a href="#" className="link">{link}</a>
+                  <span className="arrow-icon">
+                    <FaArrowRight />
+                  </span>
+                  <a href="#" className="link">
+                    {link}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -97,24 +141,36 @@ export const Footer = () => {
             <h3 className="column-title">Get In Touch</h3>
             <div className="contact-info">
               <div className="contact-item">
-                <span className="contact-icon">📞</span>
+                <span className="contact-icon">
+                  <FaPhone />
+                </span>
                 <span className="contact-text">+01 234 567 890</span>
               </div>
               <div className="contact-item">
-                <span className="contact-icon">📞</span>
+                <span className="contact-icon">
+                  <FaPhone />
+                </span>
                 <span className="contact-text">+09 876 543 210</span>
               </div>
               <div className="contact-item">
-                <span className="contact-icon">✉️</span>
+                <span className="contact-icon">
+                  <FaEnvelope />
+                </span>
                 <span className="contact-text">mailinfo00@tourm.com</span>
               </div>
               <div className="contact-item">
-                <span className="contact-icon">✉️</span>
+                <span className="contact-icon">
+                  <FaEnvelope />
+                </span>
                 <span className="contact-text">support24@tourm.com</span>
               </div>
               <div className="contact-item">
-                <span className="contact-icon">📍</span>
-                <span className="contact-text">789 Inner Lane, Holy park, California, USA</span>
+                <span className="contact-icon">
+                  <FaMapMarkerAlt />
+                </span>
+                <span className="contact-text">
+                  789 Inner Lane, Holy park, California, USA
+                </span>
               </div>
             </div>
           </div>
@@ -126,7 +182,7 @@ export const Footer = () => {
               {instagramPosts.map((post) => (
                 <div key={post.id} className={`instagram-item ${post.type}`}>
                   <div className="post-image">
-                    {post.type === 'landmark' && (
+                    {post.type === "landmark" && (
                       <>
                         <div className="eiffel-tower">
                           <div className="tower-base"></div>
@@ -135,7 +191,7 @@ export const Footer = () => {
                         <div className="tower-sky"></div>
                       </>
                     )}
-                    {post.type === 'beach' && (
+                    {post.type === "beach" && (
                       <>
                         <div className="beach-chairs">
                           <div className="beach-chair"></div>
@@ -145,7 +201,7 @@ export const Footer = () => {
                         <div className="beach-ocean"></div>
                       </>
                     )}
-                    {post.type === 'water' && (
+                    {post.type === "water" && (
                       <>
                         <div className="boat-water">
                           <div className="boat"></div>
@@ -154,7 +210,7 @@ export const Footer = () => {
                         <div className="water-bg"></div>
                       </>
                     )}
-                    {post.type === 'family' && (
+                    {post.type === "family" && (
                       <>
                         <div className="family-group">
                           <div className="family-person"></div>
@@ -164,7 +220,7 @@ export const Footer = () => {
                         <div className="family-beach"></div>
                       </>
                     )}
-                    {post.type === 'city' && (
+                    {post.type === "city" && (
                       <>
                         <div className="city-buildings">
                           <div className="building building-1"></div>
@@ -174,7 +230,7 @@ export const Footer = () => {
                         <div className="city-sky"></div>
                       </>
                     )}
-                    {post.type === 'architecture' && (
+                    {post.type === "architecture" && (
                       <>
                         <div className="modern-building">
                           <div className="building-structure"></div>
@@ -200,10 +256,18 @@ export const Footer = () => {
           <div className="payment-methods">
             <span className="payment-text">We Accept</span>
             <div className="payment-logos">
-              <div className="payment-logo mastercard">💳</div>
-              <div className="payment-logo visa">💳</div>
-              <div className="payment-logo paypal">💳</div>
-              <div className="payment-logo apple-pay">📱</div>
+              <div className="payment-logo mastercard">
+                <FaCcMastercard />
+              </div>
+              <div className="payment-logo visa">
+                <FaCcVisa />
+              </div>
+              <div className="payment-logo paypal">
+                <FaCcPaypal />
+              </div>
+              <div className="payment-logo apple-pay">
+                <FaApplePay />
+              </div>
             </div>
           </div>
         </div>
@@ -211,14 +275,14 @@ export const Footer = () => {
 
       {/* Scroll to Top Button */}
       <button className="scroll-to-top">
-        <span>↑</span>
+        <FaChevronUp />
       </button>
 
       <style jsx>{`
         .footer {
           background: #2c5f5f;
           color: white;
-          font-family: 'Arial', sans-serif;
+          font-family: "Arial", sans-serif;
         }
 
         /* Newsletter Section */
@@ -356,6 +420,7 @@ export const Footer = () => {
           display: flex;
           align-items: center;
           justify-content: center;
+          color: #2c5f5f;
         }
 
         .logo-text h3 {
@@ -795,6 +860,9 @@ export const Footer = () => {
           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
           transition: all 0.3s ease;
           z-index: 1000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .scroll-to-top:hover {
@@ -855,5 +923,5 @@ export const Footer = () => {
         }
       `}</style>
     </footer>
-  )
-}
+  );
+};

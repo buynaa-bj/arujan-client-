@@ -6,7 +6,11 @@ import { FaPersonWalkingLuggage } from "react-icons/fa6";
 import { FaCalendarDays } from "react-icons/fa6";
 import { FaSearch } from "react-icons/fa";
 import { IoMdTime } from "react-icons/io";
-import { HiArrowSmallDown, HiArrowSmallUp, HiArrowSmallRight } from "react-icons/hi2";
+import {
+  HiArrowSmallDown,
+  HiArrowSmallUp,
+  HiArrowSmallRight,
+} from "react-icons/hi2";
 
 export const Hero = () => {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -76,7 +80,10 @@ export const Hero = () => {
         "Beaches offer so much to enjoy! From relaxing under the sun and building sandcastles to swimming, beach volleyball.",
       button: "Explore Tours",
       circles: [
-        { label: "Travel Photography", gradient: "from-blue-400 to-purple-500" },
+        {
+          label: "Travel Photography",
+          gradient: "from-blue-400 to-purple-500",
+        },
         { label: "Beach Relaxation", gradient: "from-pink-400 to-orange-500" },
       ],
     },
@@ -280,7 +287,9 @@ export const Hero = () => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full">
-                    <span className="text-xl font-bold text-white drop-shadow">{circles[0].label}</span>
+                    <span className="text-xl font-bold text-white drop-shadow">
+                      {circles[0].label}
+                    </span>
                   </div>
                 )}
               </div>
@@ -294,7 +303,9 @@ export const Hero = () => {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full">
-                    <span className="text-xl font-bold text-white drop-shadow">{circles[1].label}</span>
+                    <span className="text-xl font-bold text-white drop-shadow">
+                      {circles[1].label}
+                    </span>
                   </div>
                 )}
               </div>
@@ -341,12 +352,12 @@ export const Hero = () => {
           {/* Header */}
           <div className="text-center mb-16">
             <p className="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-2 animate-fade-in">
-              Аяллын ангилал
+              Guides
             </p>
             <div className="flex items-center justify-center gap-3 mb-4">
               <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
               <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-900 drop-shadow animate-fade-in-up">
-                Ангиллын аяллууд
+                Guides Introduction
               </h2>
             </div>
           </div>
@@ -377,7 +388,9 @@ export const Hero = () => {
                       <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                         {tour.name}
                       </h3>
-                      <p className="text-gray-500 text-sm mb-2">{tour.description}</p>
+                      <p className="text-gray-500 text-sm mb-2">
+                        {tour.description}
+                      </p>
                       <a
                         href="#"
                         className="text-blue-500 hover:text-blue-700 font-medium text-sm transition-colors underline underline-offset-2"
