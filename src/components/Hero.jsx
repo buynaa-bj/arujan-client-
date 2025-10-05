@@ -6,58 +6,66 @@ import { FaPersonWalkingLuggage } from "react-icons/fa6";
 import { FaCalendarDays } from "react-icons/fa6";
 import { FaSearch } from "react-icons/fa";
 import { IoMdTime } from "react-icons/io";
-import { HiArrowSmallDown , HiArrowSmallUp , HiArrowSmallRight , HiArrowSmallLeft } from "react-icons/hi2";
-
-
-
+import { HiArrowSmallDown, HiArrowSmallUp, HiArrowSmallRight } from "react-icons/hi2";
 
 export const Hero = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [destination, setDestination] = useState("");
+  const [type, setType] = useState("");
+  const [duration, setDuration] = useState("");
+  const [showDestDropdown, setShowDestDropdown] = useState(false);
+  const [showTypeDropdown, setShowTypeDropdown] = useState(false);
+  const [showDurationDropdown, setShowDurationDropdown] = useState(false);
+
+  const destinations = [
+    "Bondi Beach",
+    "Copacabana Beach",
+    "Maldives Beach",
+    "Boulders Beach",
+  ];
+  const types = ["Adventure", "Relaxation", "Family", "Romantic"];
+  const durations = ["1-3 days", "4-7 days", "8+ days"];
 
   const nextSlide = () => {
     setActiveIndex((prev) => (prev + 1) % slides.length);
   };
 
   const prevSlide = () => {
-    setActiveIndex((prev) =>
-      prev === 0 ? slides.length - 1 : prev - 1
-    );
+    setActiveIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
-  
-  
   const tourCategories = [
     {
       id: 1,
       name: "Bondi Beach",
       image: "/images/cartImg(1).jpg",
-      description: "Iconic Australian beach with city views"
+      description: "Iconic Australian beach with city views",
     },
     {
       id: 2,
       name: "Copacabana Beach",
-      image: "/images/cartImg(2).jpg", 
-      description: "Famous Brazilian beach with vibrant culture"
+      image: "/images/cartImg(2).jpg",
+      description: "Famous Brazilian beach with vibrant culture",
     },
     {
       id: 3,
       name: "Maldives Beach",
       image: "/images/cartImg(3).jpg",
-      description: "Paradise islands with crystal clear waters"
+      description: "Paradise islands with crystal clear waters",
     },
     {
       id: 4,
       name: "Maldives Beach",
       image: "/images/cartImg(4).jpg",
-      description: "Luxury beach resorts and white sand"
+      description: "Luxury beach resorts and white sand",
     },
     {
       id: 5,
       name: "Boulders Beach",
       image: "/images/cartImg(5).jpg",
-      description: "South African beach with penguin colonies"
-    }
+      description: "South African beach with penguin colonies",
+    },
   ];
   const slides = [
     {
@@ -67,7 +75,6 @@ export const Hero = () => {
       description:
         "Beaches offer so much to enjoy! From relaxing under the sun and building sandcastles to swimming, beach volleyball.",
       button: "Explore Tours",
-
       circles: [
         { label: "Travel Photography", gradient: "from-blue-400 to-purple-500" },
         { label: "Beach Relaxation", gradient: "from-pink-400 to-orange-500" },
@@ -98,243 +105,332 @@ export const Hero = () => {
       ],
     },
   ];
-  const { title, subtitle, description, button, circles } =
-    slides[activeIndex]; 
-  
-  const getImageGradient = (imageType) => {
-    switch(imageType) {
-      case 'bondi':
-        return 'from-blue-400 via-blue-500 to-blue-600';
-      case 'copacabana':
-        return 'from-yellow-400 via-orange-500 to-red-500';
-      case 'maldives1':
-        return 'from-cyan-300 via-blue-400 to-blue-500';
-      case 'maldives2':
-        return 'from-teal-300 via-cyan-400 to-blue-500';
-      case 'boulders':
-        return 'from-gray-400 via-gray-500 to-gray-600';
-      default:
-        return 'from-blue-400 to-blue-600';
-    }
-  };
+  const { title, subtitle, description, button, circles } = slides[activeIndex];
+
+  // UI/UX сайжруулалт: илүү гоёмсог, интерактив, илүү тодорхой hover/focus, илүү их анимэйшн, илүү ойлгомжтой dropdown-ууд, илүү тод navigation, илүү их мэдээлэлтэй картууд, илүү гоё scroll-to-top товч
+
   return (
     <div>
-    <div className="relative min-h-screen  overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <div className="w-full h-full bg-gradient-to-br from-orange-400 via-pink-500 to-purple-600">   
-          <img src="/images/bg.jpg" alt="hero-bg" className="w-full h-full object-cover" />       
+      <div className="relative min-h-screen overflow-hidden">
+        {/* Background Image + Gradient Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/bg.jpg"
+            alt="hero-bg"
+            className="w-full h-full object-cover brightness-75"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-orange-400/70 via-pink-500/60 to-purple-700/80" />
         </div>
-      </div>
-      <div className="absolute bottom-0 left-1/2  -translate-x-1/2 -translate-y-1/2 w-[80%] lg:w-4/6 z-20">
-        <div className="bg-white rounded-full shadow-lg border border-cyan-200 flex items-center justify-between px-6 py-4">
-          
-          <div className="flex items-center space-x-2">
-            <div className="flex -space-x-2">
-              <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-blue-400 to-blue-600"></div>
-              <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-green-400 to-green-600"></div>
-              <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-purple-400 to-purple-600"></div>
-            </div>
-            <span className="text-sm text-gray-600 font-medium">2k+ people Booked</span>
-          </div>
 
-          <div className="flex items-center space-x-2 text-gray-600">
-          <MdPinDrop className="w-10 h-10 text-cyan-500" />
-            <div className="flex flex-col">
-              <span className=" text-sm text-gray-400">Destination</span>
-            <span className=" text-sm font-semibold">Select Destination ▼</span>
+        {/* Search Bar */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] md:w-4/6 z-20">
+          <div className="bg-white/90 backdrop-blur-lg rounded-2xl shadow-2xl border border-cyan-200 flex flex-wrap md:flex-nowrap items-center justify-between px-4 md:px-8 py-4 gap-4">
+            {/* Booked People */}
+            <div className="flex items-center space-x-2">
+              <div className="flex -space-x-2">
+                <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-blue-400 to-blue-600 shadow-md"></div>
+                <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-green-400 to-green-600 shadow-md"></div>
+                <div className="w-8 h-8 rounded-full border-2 border-white bg-gradient-to-br from-purple-400 to-purple-600 shadow-md"></div>
+              </div>
+              <span className="text-sm text-gray-700 font-semibold">
+                2k+ хүн захиалсан
+              </span>
             </div>
-          </div>
 
-          <div className="flex items-center space-x-2 text-gray-600">
-          <FaPersonWalkingLuggage className="w-10 h-10 text-cyan-500" />
-          <div className="flex flex-col">
-            <span className=" text-sm text-gray-400">Type</span>
-            <span className="text-sm font-semibold">Adventure ▼</span>
+            {/* Destination Dropdown */}
+            <div className="relative flex items-center space-x-2 text-gray-700">
+              <MdPinDrop className="w-8 h-8 text-cyan-500" />
+              <div className="flex flex-col">
+                <span className="text-xs text-gray-400">Очих газар</span>
+                <button
+                  className="text-sm font-semibold flex items-center gap-1 focus:outline-none"
+                  onClick={() => {
+                    setShowDestDropdown((v) => !v);
+                    setShowTypeDropdown(false);
+                    setShowDurationDropdown(false);
+                  }}
+                >
+                  {destination || "Сонгох ▼"}
+                </button>
+                {showDestDropdown && (
+                  <div className="absolute top-12 left-0 w-44 bg-white rounded-lg shadow-lg z-30 border border-gray-100 animate-fade-in">
+                    {destinations.map((d) => (
+                      <div
+                        key={d}
+                        className="px-4 py-2 hover:bg-cyan-100 cursor-pointer text-gray-700"
+                        onClick={() => {
+                          setDestination(d);
+                          setShowDestDropdown(false);
+                        }}
+                      >
+                        {d}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center space-x-2 text-gray-600">
-          <IoMdTime className="w-10 h-10 text-cyan-500" />
-          <div className="flex flex-col">
-            <span className="text-sm text-gray-400">Duration</span>
-            <span className="text-sm font-semibold ">Duration ▼</span>
+            {/* Type Dropdown */}
+            <div className="relative flex items-center space-x-2 text-gray-700">
+              <FaPersonWalkingLuggage className="w-8 h-8 text-cyan-500" />
+              <div className="flex flex-col">
+                <span className="text-xs text-gray-400">Төрөл</span>
+                <button
+                  className="text-sm font-semibold flex items-center gap-1 focus:outline-none"
+                  onClick={() => {
+                    setShowTypeDropdown((v) => !v);
+                    setShowDestDropdown(false);
+                    setShowDurationDropdown(false);
+                  }}
+                >
+                  {type || "Сонгох ▼"}
+                </button>
+                {showTypeDropdown && (
+                  <div className="absolute top-12 left-0 w-44 bg-white rounded-lg shadow-lg z-30 border border-gray-100 animate-fade-in">
+                    {types.map((t) => (
+                      <div
+                        key={t}
+                        className="px-4 py-2 hover:bg-cyan-100 cursor-pointer text-gray-700"
+                        onClick={() => {
+                          setType(t);
+                          setShowTypeDropdown(false);
+                        }}
+                      >
+                        {t}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          <button className="bg-cyan-900 hover:bg-cyan-800 text-white px-6 py-3 rounded-full flex items-center space-x-2">
-          <FaSearch className="w-5 h-5 text-cyan-500" />
-            <span>Search</span>
-          </button>
+            {/* Duration Dropdown */}
+            <div className="relative flex items-center space-x-2 text-gray-700">
+              <IoMdTime className="w-8 h-8 text-cyan-500" />
+              <div className="flex flex-col">
+                <span className="text-xs text-gray-400">Хугацаа</span>
+                <button
+                  className="text-sm font-semibold flex items-center gap-1 focus:outline-none"
+                  onClick={() => {
+                    setShowDurationDropdown((v) => !v);
+                    setShowDestDropdown(false);
+                    setShowTypeDropdown(false);
+                  }}
+                >
+                  {duration || "Сонгох ▼"}
+                </button>
+                {showDurationDropdown && (
+                  <div className="absolute top-12 left-0 w-44 bg-white rounded-lg shadow-lg z-30 border border-gray-100 animate-fade-in">
+                    {durations.map((d) => (
+                      <div
+                        key={d}
+                        className="px-4 py-2 hover:bg-cyan-100 cursor-pointer text-gray-700"
+                        onClick={() => {
+                          setDuration(d);
+                          setShowDurationDropdown(false);
+                        }}
+                      >
+                        {d}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Search Button */}
+            <button className="bg-gradient-to-r from-cyan-600 to-blue-500 hover:from-cyan-700 hover:to-blue-700 text-white px-8 py-3 rounded-full flex items-center space-x-2 shadow-lg transition-all duration-200 focus:ring-2 focus:ring-cyan-400">
+              <FaSearch className="w-5 h-5 text-white" />
+              <span>Хайх</span>
+            </button>
+          </div>
         </div>
-      </div>
 
+        {/* Main Content */}
+        <div className="relative z-10 pt-24 min-h-screen flex flex-col lg:flex-row transition-all duration-700">
+          {/* Left Content */}
+          <div className="flex-1 flex items-center justify-center lg:justify-start px-6 md:px-16 lg:px-32">
+            <div className="max-w-2xl text-white animate-fade-in-up">
+              <div className="w-4 h-4 bg-blue-400 rounded-full mb-6 shadow-lg animate-pulse"></div>
+              <h1 className="text-4xl lg:text-6xl font-extrabold leading-tight mb-6 drop-shadow-lg">
+                {title} <br />
+                <span className="text-blue-200">{subtitle}</span>
+              </h1>
+              <p className="text-lg lg:text-xl mb-8 text-gray-200 leading-relaxed drop-shadow">
+                {description}
+              </p>
+              <button className="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors flex items-center gap-3 shadow-lg focus:ring-2 focus:ring-blue-400">
+                {button}
+                <HiArrowSmallRight className="w-5 h-5 text-gray-900" />
+              </button>
+            </div>
+          </div>
 
-      {/* Main Content */}
-      {/* slider content */}
-
-      <div className="relative z-10 pt-16 min-h-screen flex transition-all duration-700">
-      {/* Left Content */}
-      <div className="flex-1 flex items-center justify-center lg:justify-start px-16 lg:px-32">
-        <div className="max-w-2xl text-white">
-          <div className="w-3 h-3 bg-blue-400 rounded-full mb-6"></div>
-          <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
-            {title} <br />
-            <span className="text-blue-300">{subtitle}</span>
-          </h1>
-          <p className="text-lg lg:text-xl mb-8 text-gray-200 leading-relaxed">
-            {description}
-          </p>
-          <button className="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors flex items-center gap-3">
-            {button}
-            <HiArrowSmallRight className="w-5 h-5 text-gray-900" />
-          </button>
-        </div>
-      </div>
-
-      {/* Right Content */}
-      <div className="hidden lg:flex flex-1 items-center justify-center relative">
-        <div className="relative">
-          {/* First Circle */}
-          <div
-            className={`w-80 h-96 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl relative z-10`}
-          >
-            <div
-              className={`w-full h-full bg-gradient-to-br ${circles[0].image} flex items-center justify-center`}
-            >
-              <div className="text-center text-white">
-                
+          {/* Right Content */}
+          <div className="hidden lg:flex flex-1 items-center justify-center relative">
+            <div className="relative">
+              {/* First Circle */}
+              <div className="w-80 h-96 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl relative z-10 bg-gradient-to-br from-blue-400/60 to-purple-500/60 flex items-center justify-center animate-fade-in">
+                {circles[0].image ? (
+                  <img
+                    src={circles[0].image}
+                    alt="circle"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full">
+                    <span className="text-xl font-bold text-white drop-shadow">{circles[0].label}</span>
+                  </div>
+                )}
+              </div>
+              {/* Second Circle */}
+              <div className="w-72 h-80 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl absolute -bottom-10 -left-60 z-20 bg-gradient-to-br from-pink-400/60 to-orange-400/60 flex items-center justify-center animate-fade-in delay-100">
+                {circles[1].image ? (
+                  <img
+                    src={circles[1].image}
+                    alt="circle"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full">
+                    <span className="text-xl font-bold text-white drop-shadow">{circles[1].label}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Second Circle */}
-          <div
-            className={`w-72 h-80 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl absolute -bottom-10 -left-60 z-20`}
-          >
-            <div
-              className={`w-full h-full bg-gradient-to-br ${circles[1].image} flex items-center justify-center`}
+          {/* Controls */}
+          <div className="hidden lg:flex flex-col items-center justify-center space-y-6 pr-28">
+            <button
+              onClick={prevSlide}
+              className="w-10 h-10 bg-white/30 rounded-full flex items-center justify-center hover:bg-blue-400/80 transition-colors shadow-lg focus:ring-2 focus:ring-blue-400"
+              aria-label="Өмнөх слайд"
             >
-              <div className="text-center text-white">
-                <img src="/images/cartImg(2).jpg" alt="circle" className="w-full h-full object-cover" />
-              </div>
+              <HiArrowSmallUp className="w-8 h-8 text-white" />
+            </button>
+            <div className="flex flex-col items-center gap-3">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setActiveIndex(index)}
+                  className={`w-4 h-4 rounded-full border-2 border-white transition-all duration-200 ${
+                    activeIndex === index
+                      ? "bg-blue-400 scale-125 shadow-lg"
+                      : "bg-white/50 hover:bg-blue-200"
+                  }`}
+                  aria-label={`Слайд ${index + 1}`}
+                ></button>
+              ))}
+            </div>
+            <button
+              onClick={nextSlide}
+              className="w-10 h-10 bg-white/30 rounded-full flex items-center justify-center hover:bg-blue-400/80 transition-colors shadow-lg focus:ring-2 focus:ring-blue-400"
+              aria-label="Дараагийн слайд"
+            >
+              <HiArrowSmallDown className="w-8 h-8 text-white" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Tour Categories Section */}
+      <section className="py-24 relative bg-gradient-to-b from-white via-blue-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <p className="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-2 animate-fade-in">
+              Аяллын ангилал
+            </p>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse"></div>
+              <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-900 drop-shadow animate-fade-in-up">
+                Ангиллын аяллууд
+              </h2>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Controls */}
-      <div className="hidden lg:flex flex-col items-center justify-center space-y-6 pr-28">
-        <button
-          onClick={prevSlide}
-          className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
-        >
-          
-          <HiArrowSmallUp className="w-8 h-8 text-white" />
-        </button>
-        <div className="flex flex-col items-center gap-3 ">
-    {slides.map((_, index) => (
-      <button
-        key={index}
-        onClick={() => setActiveIndex(index)}
-        className={`w-3 h-3 rounded-full transition-all ${
-          activeIndex === index ? "bg-blue-400 scale-125" : "bg-white/50"
-        }`}
-      ></button>
-    ))}
-  </div>
-        <button
-          onClick={nextSlide}
-          className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
-        >
-          <HiArrowSmallDown className="w-8 h-8 text-white" />
-        </button>
-      </div>
-    </div>
-
-      
-      {/* Top Filter Bar */}
-
-</div>
-<section className="py-20  relative">
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 ">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">
-            Tour Categories
-          </p>
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900">
-              Tour Classifications
-            </h2>
-          </div>
-        </div>
-
-        {/* Tour Cards */}
-        <div className="relative">
-          <div className="flex gap-8 overflow-x-auto pb-4 scrollbar-hide">
-            {tourCategories.map((tour, index) => (
-              <div
-                key={tour.id}
-                className="flex-shrink-0 w-80 cursor-pointer group"
-                onClick={() => setActiveSlide(index)}
-              >
-                <div className="relative">
-                  {/* Circular Image */}
-                  <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-blue-100 shadow-lg  ">
-                    <div className={`w-full h-full bg-gradient-to-br ${tour.image} flex items-center justify-center relative`}>
-                      <img src={tour.image} alt="circle" className="w-full h-full object-cover hover:scale-105 transition-all duration-300" />
+          {/* Tour Cards */}
+          <div className="relative">
+            <div className="flex gap-8 overflow-x-auto pb-4 scrollbar-hide">
+              {tourCategories.map((tour, index) => (
+                <div
+                  key={tour.id}
+                  className={`flex-shrink-0 w-80 cursor-pointer group transition-transform duration-300 hover:-translate-y-2`}
+                  onClick={() => setActiveSlide(index)}
+                >
+                  <div className="relative">
+                    {/* Circular Image */}
+                    <div className="w-80 h-80 rounded-full overflow-hidden border-4 border-blue-100 shadow-xl group-hover:shadow-2xl transition-all duration-300">
+                      <div className="w-full h-full bg-gradient-to-br from-blue-200 via-white to-blue-100 flex items-center justify-center relative">
+                        <img
+                          src={tour.image}
+                          alt={tour.name}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-all duration-300"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-all duration-300"></div>
+                      </div>
+                    </div>
+                    {/* Card Content */}
+                    <div className="mt-6 text-center">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                        {tour.name}
+                      </h3>
+                      <p className="text-gray-500 text-sm mb-2">{tour.description}</p>
+                      <a
+                        href="#"
+                        className="text-blue-500 hover:text-blue-700 font-medium text-sm transition-colors underline underline-offset-2"
+                      >
+                        Дэлгэрэнгүй
+                      </a>
                     </div>
                   </div>
-                  
-                  {/* Card Content */}
-                  <div className="mt-6 text-center">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {tour.name}
-                    </h3>
-                    <a 
-                      href="#" 
-                      className="text-blue-500 hover:text-blue-600 font-medium text-sm transition-colors"
-                    >
-                      See More
-                    </a>
-                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Navigation Dots */}
+          <div className="flex justify-center mt-12 space-x-3">
+            {tourCategories.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveSlide(index)}
+                className={`w-4 h-4 rounded-full border-2 border-blue-300 transition-all duration-300 ${
+                  index === activeSlide
+                    ? "bg-blue-500 scale-125 shadow-lg"
+                    : "bg-gray-200 hover:bg-blue-200"
+                }`}
+                aria-label={`Ангилал ${index + 1}`}
+              />
             ))}
           </div>
         </div>
 
-        {/* Navigation Dots */}
-        <div className="flex justify-center  mt-12 space-x-3">
-          {tourCategories.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setActiveSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === activeSlide 
-                  ? 'bg-blue-400 scale-125' 
-                  : 'bg-gray-300 hover:bg-gray-400'
-              }`}
-            />
-          ))}
+        {/* Scroll to Top Button */}
+        <div className="fixed bottom-24 right-8 z-40 animate-fade-in">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="w-14 h-14 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center hover:scale-110 hover:from-blue-500 hover:to-cyan-600 transition-all shadow-2xl border-4 border-white focus:ring-2 focus:ring-blue-400"
+            aria-label="Дээш очих"
+          >
+            <svg
+              className="w-7 h-7 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+          </button>
         </div>
-      </div>
-
-      {/* Scroll to Top Button */}
-      <div className="fixed bottom-24 right-8 z-40">
-  <button 
-    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-    className="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors shadow-lg"
-  >
-    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
-</div>
-
-    </section>
+      </section>
     </div>
   );
-}
+};
