@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FiBookmark,
   FiShare2,
@@ -13,87 +13,94 @@ import {
   FiArrowRight,
 } from "react-icons/fi";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import apiService from "@/utils/api";
+import { IMAGE_BASE_URL } from "@/utils/api";
 
 const NewsDetailPage = ({ params }) => {
   const router = useRouter();
   const [isLiked, setIsLiked] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [news, setNews] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Sample news data
-  const news = {
-    id: params.id,
-    title: "New Opportunities in Mongolia's Tourism Industry",
-    subtitle: "Changes emerging in the tourism sector in 2024",
-    content: `
-      Mongolia's tourism industry has made significant progress and development in recent years. Nationwide, many projects are being implemented to improve tourism infrastructure and develop new travel destinations.
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        setLoading(true);
+        const newsData = await apiService.getNewsItem(params.id);
+        setNews(newsData.data.data);
+      } catch (err) {
+        setError("Мэдээллийн мэдээлэл авахад алдаа гарлаа");
+        console.error("News fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-      In the first half of this year, the number of foreign tourists increased by 35% compared to the previous year. This shows that our country's scenic natural sites and cultural heritage monuments are gaining international recognition.
+    if (params.id) {
+      fetchNews();
+    }
+  }, [params.id]);
 
-      Main directions of industry development:
-      • Environmentally friendly tourism
-      • Cultural tourism development
-      • Digital technology integration
-      • Professional human resource training
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Ачааллаж байна...</p>
+        </div>
+      </div>
+    );
+  }
 
-      Mongolia's tourism industry will face even more opportunities in the future. The government is pursuing policies to support this sector and aims to increase investment.
-    `,
-    author: {
-      name: "B.Enkhbayar",
-      avatar:
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
-      role: "Tourism Specialist",
-    },
-    publishDate: "2024-01-15",
-    readTime: "5 min",
-    views: 1247,
-    likes: 89,
-    category: "Tourism",
-    tags: ["tourism", "economy", "development", "Mongolia"],
-    featuredImage:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop",
-    relatedNews: [
-      {
-        id: 2,
-        title: "New Opportunities in Gobi Desert Tourism",
-        image:
-          "https://images.unsplash.com/photo-1464822759844-d150baec0494?w=300&h=200&fit=crop",
-        date: "2024-01-10",
-      },
-      {
-        id: 3,
-        title: "Eco-tourism in the Altai Region",
-        image:
-          "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&h=200&fit=crop",
-        date: "2024-01-08",
-      },
-      {
-        id: 4,
-        title: "Cultural Heritage Tourism in Mongolia",
-        image:
-          "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=200&fit=crop",
-        date: "2024-01-05",
-      },
-    ],
-  };
+  if (error || !news) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Алдаа</h1>
+          <p className="text-gray-600">
+            {error || "Мэдээллийн мэдээлэл олдсонгүй"}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
       {/* Hero Section */}
       <div className="relative h-96 lg:h-[500px] overflow-hidden">
         <img
-          src={news.featuredImage}
+          src={
+            news.featuredImage
+              ? IMAGE_BASE_URL + news.featuredImage
+              : news.image
+              ? IMAGE_BASE_URL + news.image
+              : "/images/bg.jpg"
+          }
           alt={news.title}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
 
         {/* Back Button */}
-        <button
-          onClick={() => router.back()}
-          className="absolute top-6 left-6 bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition-all z-10"
-        >
-          <FiArrowLeft className="w-6 h-6" />
-        </button>
+        <div className="absolute top-6 left-6 flex space-x-3 z-10">
+          <button
+            onClick={() => router.back()}
+            className="bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition-all"
+          >
+            <FiArrowLeft className="w-6 h-6" />
+          </button>
+          <Link
+            href="/"
+            className="bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition-all flex items-center space-x-2"
+          >
+            <FiArrowLeft className="w-4 h-4" />
+            <span className="text-sm">Нүүр хуудас</span>
+          </Link>
+        </div>
 
         {/* Action Buttons */}
         <div className="absolute top-6 right-6 flex gap-3 z-10">
@@ -117,13 +124,15 @@ const NewsDetailPage = ({ params }) => {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-4">
               <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                {news.category}
+                {news.category || news.type || "Мэдээлэл"}
               </span>
             </div>
             <h1 className="text-3xl lg:text-5xl font-bold text-white mb-4 leading-tight">
               {news.title}
             </h1>
-            <p className="text-xl text-gray-200 mb-6">{news.subtitle}</p>
+            <p className="text-xl text-gray-200 mb-6">
+              {news.subtitle || news.summary || news.excerpt}
+            </p>
           </div>
         </div>
       </div>
@@ -137,15 +146,23 @@ const NewsDetailPage = ({ params }) => {
               {/* Author Info */}
               <div className="flex items-center gap-4">
                 <img
-                  src={news.author.avatar}
-                  alt={news.author.name}
+                  src={
+                    news.author?.avatar
+                      ? IMAGE_BASE_URL + news.author.avatar
+                      : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                          news.author?.name || "Зохиогч"
+                        )}&background=3b82f6&color=fff&size=100`
+                  }
+                  alt={news.author?.name || "Зохиогч"}
                   className="w-12 h-12 rounded-full object-cover"
                 />
                 <div>
                   <h3 className="font-semibold text-gray-900">
-                    {news.author.name}
+                    {news.author?.name || news.authorName || "Зохиогч"}
                   </h3>
-                  <p className="text-sm text-gray-600">{news.author.role}</p>
+                  <p className="text-sm text-gray-600">
+                    {news.author?.role || news.authorRole || "Сэтгүүлч"}
+                  </p>
                 </div>
               </div>
 
@@ -153,15 +170,15 @@ const NewsDetailPage = ({ params }) => {
               <div className="flex items-center gap-6 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
                   <FiCalendar className="w-4 h-4" />
-                  <span>{news.publishDate}</span>
+                  <span>{news.publishDate || news.createdAt || news.date}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <FiClock className="w-4 h-4" />
-                  <span>{news.readTime} read</span>
+                  <span>{news.readTime || "5 мин"} read</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <FiEye className="w-4 h-4" />
-                  <span>{news.views.toLocaleString()}</span>
+                  <span>{(news.views || 0).toLocaleString()}</span>
                 </div>
               </div>
             </div>
@@ -170,17 +187,19 @@ const NewsDetailPage = ({ params }) => {
           {/* Article Content */}
           <div className="p-8">
             <div className="prose prose-lg max-w-none">
-              {news.content.split("\n").map(
-                (paragraph, index) =>
-                  paragraph.trim() && (
-                    <p
-                      key={index}
-                      className="mb-6 text-gray-700 leading-relaxed"
-                    >
-                      {paragraph.trim()}
-                    </p>
-                  )
-              )}
+              {(news.content || news.body || news.description || "")
+                .split("\n")
+                .map(
+                  (paragraph, index) =>
+                    paragraph.trim() && (
+                      <p
+                        key={index}
+                        className="mb-6 text-gray-700 leading-relaxed"
+                      >
+                        {paragraph.trim()}
+                      </p>
+                    )
+                )}
             </div>
 
             {/* Tags */}
@@ -190,7 +209,7 @@ const NewsDetailPage = ({ params }) => {
                 <span className="text-sm font-medium text-gray-700">Tags:</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {news.tags.map((tag, index) => (
+                {(news.tags || news.keywords || []).map((tag, index) => (
                   <span
                     key={index}
                     className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-gray-200 transition-colors cursor-pointer"
@@ -215,7 +234,7 @@ const NewsDetailPage = ({ params }) => {
                   <FiHeart
                     className={`w-5 h-5 ${isLiked ? "fill-current" : ""}`}
                   />
-                  <span>{news.likes + (isLiked ? 1 : 0)} likes</span>
+                  <span>{(news.likes || 0) + (isLiked ? 1 : 0)} likes</span>
                 </button>
 
                 <div className="flex items-center gap-3">
@@ -235,7 +254,7 @@ const NewsDetailPage = ({ params }) => {
             Related Articles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {news.relatedNews.map((item) => (
+            {(news.relatedNews || news.related || []).map((item) => (
               <div
                 key={item.id}
                 className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-all cursor-pointer group"
@@ -243,7 +262,11 @@ const NewsDetailPage = ({ params }) => {
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    src={item.image}
+                    src={
+                      item.image
+                        ? IMAGE_BASE_URL + item.image
+                        : "/images/bg.jpg"
+                    }
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -255,7 +278,7 @@ const NewsDetailPage = ({ params }) => {
                   </h3>
                   <div className="flex items-center gap-2 text-sm text-gray-500">
                     <FiCalendar className="w-4 h-4" />
-                    <span>{item.date}</span>
+                    <span>{item.date || item.createdAt}</span>
                   </div>
                 </div>
               </div>

@@ -37,6 +37,14 @@ export const FollowSection = () => {
           <h2 className="text-3xl md:text-5xl font-bold text-gray-800">
             Follow Us
           </h2>
+          <div className="mt-6">
+            <a
+              href="/news"
+              className="inline-block bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
+              Latest News
+            </a>
+          </div>
         </div>
       </div>
 

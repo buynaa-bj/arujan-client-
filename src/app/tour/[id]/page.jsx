@@ -1,49 +1,58 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { FiArrowLeft } from "react-icons/fi";
+import Link from "next/link";
+import apiService from "@/utils/api";
+import { IMAGE_BASE_URL } from "@/utils/api";
 
 const TourDetailPage = ({ params }) => {
-  // params.id-г ашиглан аяллын дэлгэрэнгүй мэдээллийг авах хэсэг
-  // Жишээ нь, fetch эсвэл API дуудлага хийх боломжтой
+  const [tour, setTour] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Одоогоор жишээ өгөгдөл
-  const tour = {
-    id: params.id,
-    title: "Монгол Алтайн Аялал",
-    description:
-      "Монгол Алтайн уулсын гайхамшигт байгалийг судлах 7 хоногийн аялал. Цагаан цасан оргилууд, цэнгэг нуурууд, уугуул иргэдийн соёлтой танилцах боломж.",
-    duration: "7 хоног",
-    difficulty: "Дунд зэрэг",
-    price: "₮850,000",
-    rating: 4.8,
-    reviews: 24,
-    images: [
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
-      "https://images.unsplash.com/photo-1464822759844-d150baec0494?w=800",
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
-    ],
-    itinerary: [
-      "1-р өдөр: Улаанбаатар хотоос гарах, Баян-Өлгий аймагт хүрэх",
-      "2-р өдөр: Алтай Таван Богд үндэсний цэцэрлэгт хүрэх",
-      "3-р өдөр: Потанин мөсөн голд явган аялал",
-      "4-р өдөр: Казах малчдын гэртэй танилцах",
-      "5-р өдөр: Цагаан нуур, Хөх сайрын тойрог аялал",
-      "6-р өдөр: Уулын оргилд авирах",
-      "7-р өдөр: Улаанбаатар руу буцах",
-    ],
-    includes: [
-      "Зочид буудлын байр",
-      "Бүх хоолны зардал",
-      "Мэргэжлийн хөтөч",
-      "Тээврийн хэрэгсэл",
-      "Аялалын даатгал",
-    ],
-    guide: {
-      name: "Батбаяр",
-      experience: "8 жил",
-      languages: ["Монгол", "Англи", "Хятад"],
-    },
-  };
+  useEffect(() => {
+    const fetchTour = async () => {
+      try {
+        setLoading(true);
+        const tourData = await apiService.getTour(params.id);
+        setTour(tourData.data.data);
+      } catch (err) {
+        setError("Аяллын мэдээлэл авахад алдаа гарлаа");
+        console.error("Tour fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (params.id) {
+      fetchTour();
+    }
+  }, [params.id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Ачааллаж байна...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !tour) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Алдаа</h1>
+          <p className="text-gray-600">
+            {error || "Аяллын мэдээлэл олдсонгүй"}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -69,14 +78,46 @@ const TourDetailPage = ({ params }) => {
         <div
           style={{
             height: "400px",
-            background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${tour.images[0]})`,
+            background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${
+              tour.image ? IMAGE_BASE_URL + tour.image : "/images/bg.jpg"
+            })`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             display: "flex",
             alignItems: "flex-end",
             padding: "40px",
+            position: "relative",
           }}
         >
+          {/* Back Button */}
+          <div style={{ position: "absolute", top: "20px", left: "20px" }}>
+            <Link
+              href="/"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                background: "rgba(255,255,255,0.2)",
+                backdropFilter: "blur(10px)",
+                color: "white",
+                padding: "12px 16px",
+                borderRadius: "25px",
+                textDecoration: "none",
+                fontSize: "14px",
+                fontWeight: "500",
+                transition: "all 0.3s ease",
+              }}
+              onMouseOver={(e) => {
+                e.target.style.background = "rgba(255,255,255,0.3)";
+              }}
+              onMouseOut={(e) => {
+                e.target.style.background = "rgba(255,255,255,0.2)";
+              }}
+            >
+              <FiArrowLeft size={16} />
+              <span>Нүүр хуудас</span>
+            </Link>
+          </div>
           <div style={{ color: "#fff" }}>
             <h1
               style={{
@@ -86,15 +127,17 @@ const TourDetailPage = ({ params }) => {
                 textShadow: "2px 2px 4px rgba(0,0,0,0.5)",
               }}
             >
-              {tour.title}
+              {tour.name || tour.title}
             </h1>
             <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
               <div
                 style={{ display: "flex", alignItems: "center", gap: "5px" }}
               >
                 <span style={{ color: "#ffd700", fontSize: "1.2rem" }}>★</span>
-                <span style={{ fontWeight: "600" }}>{tour.rating}</span>
-                <span style={{ opacity: 0.9 }}>({tour.reviews} үнэлгээ)</span>
+                <span style={{ fontWeight: "600" }}>{tour.rating || 4.5}</span>
+                <span style={{ opacity: 0.9 }}>
+                  ({tour.reviews || 0} үнэлгээ)
+                </span>
               </div>
               <div
                 style={{
@@ -103,7 +146,7 @@ const TourDetailPage = ({ params }) => {
                   borderRadius: "20px",
                 }}
               >
-                {tour.duration}
+                {tour.duration || "7 хоног"}
               </div>
             </div>
           </div>
@@ -145,7 +188,7 @@ const TourDetailPage = ({ params }) => {
                 margin: 0,
               }}
             >
-              {tour.description}
+              {tour.description || tour.content}
             </p>
           </div>
 
@@ -174,7 +217,7 @@ const TourDetailPage = ({ params }) => {
             <div
               style={{ display: "flex", flexDirection: "column", gap: "15px" }}
             >
-              {tour.itinerary.map((item, idx) => (
+              {(tour.itinerary || tour.schedule || []).map((item, idx) => (
                 <div
                   key={idx}
                   style={{
@@ -247,7 +290,7 @@ const TourDetailPage = ({ params }) => {
                 gap: "12px",
               }}
             >
-              {tour.includes.map((item, idx) => (
+              {(tour.includes || tour.features || []).map((item, idx) => (
                 <div
                   key={idx}
                   style={{
@@ -295,7 +338,7 @@ const TourDetailPage = ({ params }) => {
                   marginBottom: "5px",
                 }}
               >
-                {tour.price}
+                ₮{tour.price || tour.cost || "850,000"}
               </div>
               <div style={{ color: "#64748b", fontSize: "0.95rem" }}>
                 хүн тутамд
@@ -312,7 +355,7 @@ const TourDetailPage = ({ params }) => {
               >
                 <span style={{ color: "#64748b" }}>Хугацаа:</span>
                 <span style={{ fontWeight: "600", color: "#1e293b" }}>
-                  {tour.duration}
+                  {tour.duration || "7 хоног"}
                 </span>
               </div>
               <div
@@ -324,7 +367,7 @@ const TourDetailPage = ({ params }) => {
               >
                 <span style={{ color: "#64748b" }}>Хүндрэл:</span>
                 <span style={{ fontWeight: "600", color: "#1e293b" }}>
-                  {tour.difficulty}
+                  {tour.difficulty || "Дунд зэрэг"}
                 </span>
               </div>
             </div>
@@ -395,9 +438,13 @@ const TourDetailPage = ({ params }) => {
               }}
             >
               <img
-                src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  tour.guide.name
-                )}&background=3b82f6&color=fff&size=60`}
+                src={
+                  tour.guide?.avatar
+                    ? IMAGE_BASE_URL + tour.guide.avatar
+                    : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        tour.guide?.name || "Хөтөч"
+                      )}&background=3b82f6&color=fff&size=60`
+                }
                 alt="Хөтөч"
                 style={{
                   width: "60px",
@@ -415,10 +462,10 @@ const TourDetailPage = ({ params }) => {
                     color: "#1e293b",
                   }}
                 >
-                  {tour.guide.name}
+                  {tour.guide?.name || "Хөтөч"}
                 </div>
                 <div style={{ color: "#64748b", fontSize: "0.9rem" }}>
-                  {tour.guide.experience} туршлага
+                  {tour.guide?.experience || "8 жил"} туршлага
                 </div>
               </div>
             </div>
@@ -433,21 +480,23 @@ const TourDetailPage = ({ params }) => {
                 Ярьдаг хэлнүүд:
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                {tour.guide.languages.map((lang, idx) => (
-                  <span
-                    key={idx}
-                    style={{
-                      background: "#eff6ff",
-                      color: "#1d4ed8",
-                      padding: "4px 10px",
-                      borderRadius: "12px",
-                      fontSize: "0.85rem",
-                      fontWeight: "500",
-                    }}
-                  >
-                    {lang}
-                  </span>
-                ))}
+                {(tour.guide?.languages || ["Монгол", "Англи", "Хятад"]).map(
+                  (lang, idx) => (
+                    <span
+                      key={idx}
+                      style={{
+                        background: "#eff6ff",
+                        color: "#1d4ed8",
+                        padding: "4px 10px",
+                        borderRadius: "12px",
+                        fontSize: "0.85rem",
+                        fontWeight: "500",
+                      }}
+                    >
+                      {lang}
+                    </span>
+                  )
+                )}
               </div>
             </div>
           </div>

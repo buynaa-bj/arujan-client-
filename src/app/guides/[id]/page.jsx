@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FiBookmark,
   FiShare2,
@@ -13,78 +13,67 @@ import {
   FiPhone,
   FiMail,
   FiGlobe,
+  FiArrowLeft,
 } from "react-icons/fi";
 import { MdVerified, MdLanguage } from "react-icons/md";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+
+import apiService from "@/utils/api";
+
+import { IMAGE_BASE_URL } from "@/utils/api";
 
 const GuideDetailPage = ({ params }) => {
   const router = useRouter();
   const [isLiked, setIsLiked] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [activeTab, setActiveTab] = useState("overview");
+  const [guide, setGuide] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Жишээ өгөгдөл - Guide-ийн мэдээлэл
-  const guide = {
-    id: params.id,
-    name: "Батбаяр Доржийн",
-    title: "Монгол Орны Мэргэжлийн Аялалын Хөтөч",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-    coverImage:
-      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=400&fit=crop",
-    rating: 4.9,
-    reviewCount: 127,
-    experienceYears: 8,
-    totalTours: 245,
-    languages: ["Монгол", "Англи", "Хятад", "Орос"],
-    specialties: [
-      "Алтайн аялал",
-      "Говийн аялал",
-      "Соёлын аялал",
-      "Адал явдалт аялал",
-    ],
-    location: "Улаанбаатар, Монгол",
-    joinedDate: "2016-03-15",
-    verified: true,
-    description:
-      "Би 8 жилийн турш Монгол орны гайхамшигт газруудыг танилцуулж ирсэн мэргэжлийн хөтөч юм. Миний зорилго бол та бүхэнд Монголын байгаль, соёлыг бүрэн дүүрэн мэдрүүлэх явдал юм. Алтайн цагаан оргилоос эхлээд Говийн алтан элсэн дүнзэх хүртэл, Монголын бүх нууцыг танд нээж үзүүлэх болно.",
-    achievements: [
-      "Шилдэг аялалын хөтөч 2023",
-      "Аюулгүй байдлын сертификат",
-      "Эхний тусламжийн сургалт",
-      "Байгаль хамгаалах сургалт",
-    ],
-    contact: {
-      phone: "+976 9999-9999",
-      email: "batbayar@guide.mn",
-      website: "www.mongolguide.mn",
-    },
-    stats: {
-      views: 12847,
-      likes: 892,
-      bookmarks: 234,
-    },
-    upcomingTours: [
-      {
-        id: 1,
-        title: "Алтай Таван Богд",
-        date: "2024-06-15",
-        duration: "7 хоног",
-        price: "₮850,000",
-        image:
-          "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop",
-      },
-      {
-        id: 2,
-        title: "Говийн Адал Явдал",
-        date: "2024-07-20",
-        duration: "5 хоног",
-        price: "₮650,000",
-        image:
-          "https://images.unsplash.com/photo-1464822759844-d150baec0494?w=300&h=200&fit=crop",
-      },
-    ],
-  };
+  useEffect(() => {
+    const fetchGuide = async () => {
+      try {
+        setLoading(true);
+        const guideData = await apiService.getGuide(params.id);
+        setGuide(guideData.data.data);
+      } catch (err) {
+        setError("Хөтөчдийн мэдээлэл авахад алдаа гарлаа");
+        console.error("Guide fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (params.id) {
+      fetchGuide();
+    }
+  }, [params.id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Ачааллаж байна...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !guide) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-red-600 mb-4">Алдаа</h1>
+          <p className="text-gray-600">
+            {error || "Хөтөчдийн мэдээлэл олдсонгүй"}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const tabs = [
     { id: "overview", label: "Ерөнхий мэдээлэл", icon: FiEye },
@@ -98,31 +87,44 @@ const GuideDetailPage = ({ params }) => {
       {/* Cover Image */}
       <div className="relative h-80 lg:h-96 overflow-hidden">
         <img
-          src={guide.coverImage}
+          src={
+            guide.coverImage
+              ? IMAGE_BASE_URL + guide.coverImage
+              : "/images/bg.jpg"
+          }
           alt="Cover"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
 
         {/* Back Button */}
-        <button
-          onClick={() => router.back()}
-          className="absolute top-6 left-6 bg-white/20 backdrop-blur-sm z-50 text-white p-3 rounded-full hover:bg-white/30 transition-all"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        <div className="absolute top-6 left-6 flex space-x-3 z-50">
+          <button
+            onClick={() => router.back()}
+            className="bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition-all"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-        </button>
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
+          <Link
+            href="/"
+            className="bg-white/20 backdrop-blur-sm text-white p-3 rounded-full hover:bg-white/30 transition-all flex items-center space-x-2"
+          >
+            <FiArrowLeft className="w-4 h-4" />
+            <span className="text-sm">Нүүр хуудас</span>
+          </Link>
+        </div>
 
         {/* Action Buttons */}
         <div className="absolute top-6 right-6 flex gap-3">
@@ -151,7 +153,13 @@ const GuideDetailPage = ({ params }) => {
               <div className="flex flex-col items-center lg:items-start">
                 <div className="relative">
                   <img
-                    src={guide.avatar}
+                    src={
+                      guide.avatar
+                        ? IMAGE_BASE_URL + guide.avatar
+                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                            guide.name || "Хөтөч"
+                          )}&background=3b82f6&color=fff&size=150`
+                    }
                     alt={guide.name}
                     className="w-32 h-32 rounded-2xl object-cover border-4 border-white shadow-lg"
                   />
@@ -164,23 +172,25 @@ const GuideDetailPage = ({ params }) => {
 
                 <div className="mt-6 text-center lg:text-left">
                   <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                    {guide.name}
+                    {guide.name || guide.fullName}
                   </h1>
                   <p className="text-lg text-blue-600 font-medium mb-4">
-                    {guide.title}
+                    {guide.title ||
+                      guide.position ||
+                      "Мэргэжлийн аялалын хөтөч"}
                   </p>
 
                   {/* Stats */}
                   <div className="flex flex-wrap gap-6 justify-center lg:justify-start">
                     <div className="text-center">
                       <div className="text-2xl font-bold text-gray-900">
-                        {guide.rating}
+                        {guide.rating || 4.5}
                       </div>
                       <div className="text-sm text-gray-500">Үнэлгээ</div>
                     </div>
                     <div className="text-center">
                       <div className="text-2xl font-bold text-gray-900">
-                        {guide.experienceYears}
+                        {guide.experienceYears || guide.experience || 5}
                       </div>
                       <div className="text-sm text-gray-500">
                         Жилийн туршлага
@@ -188,7 +198,7 @@ const GuideDetailPage = ({ params }) => {
                     </div>
                     <div className="text-center">
                       <div className="text-2xl font-bold text-gray-900">
-                        {guide.totalTours}
+                        {guide.totalTours || guide.toursCount || 0}
                       </div>
                       <div className="text-sm text-gray-500">Аялал</div>
                     </div>
@@ -201,24 +211,29 @@ const GuideDetailPage = ({ params }) => {
                 <div className="flex flex-wrap gap-4 mb-6">
                   <div className="flex items-center gap-2 text-gray-600">
                     <FiMapPin className="w-4 h-4" />
-                    <span className="text-sm">{guide.location}</span>
+                    <span className="text-sm">
+                      {guide.location || guide.address || "Улаанбаатар, Монгол"}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-600">
                     <FiCalendar className="w-4 h-4" />
                     <span className="text-sm">
-                      Нэгдсэн: {new Date(guide.joinedDate).getFullYear()}
+                      Нэгдсэн:{" "}
+                      {guide.joinedDate
+                        ? new Date(guide.joinedDate).getFullYear()
+                        : new Date().getFullYear()}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-600">
                     <FiStar className="w-4 h-4 text-yellow-500" />
                     <span className="text-sm">
-                      {guide.reviewCount} сэтгэгдэл
+                      {guide.reviewCount || guide.reviews || 0} сэтгэгдэл
                     </span>
                   </div>
                 </div>
 
                 <p className="text-gray-700 leading-relaxed mb-6">
-                  {guide.description}
+                  {guide.description || guide.bio || "Мэргэжлийн аялалын хөтөч"}
                 </p>
 
                 {/* Languages */}
@@ -228,14 +243,16 @@ const GuideDetailPage = ({ params }) => {
                     Хэлнүүд
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {guide.languages.map((lang, idx) => (
-                      <span
-                        key={idx}
-                        className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
-                      >
-                        {lang}
-                      </span>
-                    ))}
+                    {(guide.languages || ["Монгол", "Англи"]).map(
+                      (lang, idx) => (
+                        <span
+                          key={idx}
+                          className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+                        >
+                          {lang}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
 
@@ -245,7 +262,10 @@ const GuideDetailPage = ({ params }) => {
                     Мэргэшсэн чиглэл
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {guide.specialties.map((specialty, idx) => (
+                    {(
+                      guide.specialties ||
+                      guide.skills || ["Аялалын хөтөч"]
+                    ).map((specialty, idx) => (
                       <span
                         key={idx}
                         className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
@@ -314,7 +334,10 @@ const GuideDetailPage = ({ params }) => {
                     Амжилтууд
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {guide.achievements.map((achievement, idx) => (
+                    {(
+                      guide.achievements ||
+                      guide.certifications || ["Мэргэжлийн хөтөч"]
+                    ).map((achievement, idx) => (
                       <div
                         key={idx}
                         className="flex items-center gap-3 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200"
@@ -339,21 +362,25 @@ const GuideDetailPage = ({ params }) => {
                     <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-xl text-white">
                       <FiEye className="w-8 h-8 mb-3" />
                       <div className="text-2xl font-bold">
-                        {guide.stats.views.toLocaleString()}
+                        {(
+                          guide.stats?.views ||
+                          guide.views ||
+                          0
+                        ).toLocaleString()}
                       </div>
                       <div className="text-blue-100">Үзсэн тоо</div>
                     </div>
                     <div className="bg-gradient-to-br from-red-500 to-red-600 p-6 rounded-xl text-white">
                       <FiHeart className="w-8 h-8 mb-3" />
                       <div className="text-2xl font-bold">
-                        {guide.stats.likes}
+                        {guide.stats?.likes || guide.likes || 0}
                       </div>
                       <div className="text-red-100">Дуртай</div>
                     </div>
                     <div className="bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-xl text-white">
                       <FiBookmark className="w-8 h-8 mb-3" />
                       <div className="text-2xl font-bold">
-                        {guide.stats.bookmarks}
+                        {guide.stats?.bookmarks || guide.bookmarks || 0}
                       </div>
                       <div className="text-green-100">Хадгалсан</div>
                     </div>
@@ -368,24 +395,28 @@ const GuideDetailPage = ({ params }) => {
                   Удахгүй болох аяллууд
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {guide.upcomingTours.map((tour) => (
+                  {(guide.upcomingTours || guide.tours || []).map((tour) => (
                     <div
                       key={tour.id}
                       className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition-all"
                     >
                       <img
-                        src={tour.image}
+                        src={
+                          tour.image
+                            ? IMAGE_BASE_URL + tour.image
+                            : "/images/bg.jpg"
+                        }
                         alt={tour.title}
                         className="w-full h-48 object-cover"
                       />
                       <div className="p-6">
                         <h4 className="text-lg font-bold text-gray-900 mb-2">
-                          {tour.title}
+                          {tour.title || tour.name}
                         </h4>
                         <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
                           <div className="flex items-center gap-1">
                             <FiCalendar className="w-4 h-4" />
-                            {tour.date}
+                            {tour.date || tour.startDate}
                           </div>
                           <div className="flex items-center gap-1">
                             <FiClock className="w-4 h-4" />
@@ -394,7 +425,7 @@ const GuideDetailPage = ({ params }) => {
                         </div>
                         <div className="flex items-center justify-between">
                           <span className="text-xl font-bold text-blue-600">
-                            {tour.price}
+                            ₮{tour.price || tour.cost || "0"}
                           </span>
                           <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                             Дэлгэрэнгүй
@@ -429,7 +460,11 @@ const GuideDetailPage = ({ params }) => {
                     <FiPhone className="w-8 h-8 text-blue-600" />
                     <div>
                       <div className="font-semibold text-gray-900">Утас</div>
-                      <div className="text-blue-600">{guide.contact.phone}</div>
+                      <div className="text-blue-600">
+                        {guide.contact?.phone ||
+                          guide.phone ||
+                          "+976 9999-9999"}
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl border border-green-200">
@@ -437,7 +472,9 @@ const GuideDetailPage = ({ params }) => {
                     <div>
                       <div className="font-semibold text-gray-900">И-мэйл</div>
                       <div className="text-green-600">
-                        {guide.contact.email}
+                        {guide.contact?.email ||
+                          guide.email ||
+                          "guide@example.com"}
                       </div>
                     </div>
                   </div>
@@ -446,7 +483,9 @@ const GuideDetailPage = ({ params }) => {
                     <div>
                       <div className="font-semibold text-gray-900">Вэбсайт</div>
                       <div className="text-purple-600">
-                        {guide.contact.website}
+                        {guide.contact?.website ||
+                          guide.website ||
+                          "www.example.com"}
                       </div>
                     </div>
                   </div>

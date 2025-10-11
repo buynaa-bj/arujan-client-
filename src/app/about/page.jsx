@@ -9,7 +9,9 @@ import {
   FiHeart,
   FiUsers,
   FiAward,
+  FiArrowLeft,
 } from "react-icons/fi";
+import Link from "next/link";
 
 const AboutPage = () => {
   return (
@@ -28,6 +30,15 @@ const AboutPage = () => {
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center space-x-2 text-sky-200 hover:text-white transition-colors"
+            >
+              <FiArrowLeft className="w-5 h-5" />
+              <span>Нүүр хуудас</span>
+            </Link>
+          </div>
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
             Mongolia Trekking Tours
             <span className="block text-sky-200">ARUJAN LLC</span>

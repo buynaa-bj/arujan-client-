@@ -20,15 +20,15 @@ export default function Navbar() {
 
   // Navigation items
   const leftNav = [
-    { name: "Home", href: "#" },
-    { name: "Tours", href: "#" },
-    { name: "About Us", href: "#" },
-    { name: "Pricing", href: "#" },
+    { name: "Home", href: "/" },
+    { name: "Tours", href: "/card" },
+    { name: "About Us", href: "/about" },
+    { name: "Guides", href: "/guides" },
   ];
   const rightNav = [
     { name: "Reviews", href: "#" },
     { name: "Contact", href: "#" },
-    { name: "News", href: "#" },
+    { name: "News", href: "/news" },
   ];
 
   return (

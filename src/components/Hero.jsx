@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MdPinDrop } from "react-icons/md";
 import { FaPersonWalkingLuggage } from "react-icons/fa6";
 import { FaCalendarDays } from "react-icons/fa6";
@@ -11,6 +11,8 @@ import {
   HiArrowSmallUp,
   HiArrowSmallRight,
 } from "react-icons/hi2";
+import apiService from "@/utils/api";
+import { IMAGE_BASE_URL } from "@/utils/api";
 
 export const Hero = () => {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -21,14 +23,39 @@ export const Hero = () => {
   const [showDestDropdown, setShowDestDropdown] = useState(false);
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [showDurationDropdown, setShowDurationDropdown] = useState(false);
+  const [tours, setTours] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const destinations = [
-    "Bondi Beach",
-    "Copacabana Beach",
-    "Maldives Beach",
-    "Boulders Beach",
-  ];
-  const types = ["Adventure", "Relaxation", "Family", "Romantic"];
+  // Fetch tours from backend
+  useEffect(() => {
+    const fetchTours = async () => {
+      try {
+        setLoading(true);
+        const toursData = await apiService.getTours();
+        setTours(toursData.data.data || []);
+      } catch (error) {
+        console.error("Failed to fetch tours:", error);
+        setTours([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTours();
+  }, []);
+
+  // Extract unique destinations from tours
+  const destinations = Array.from(
+    new Set(
+      tours.map((tour) => tour.location || tour.destination).filter(Boolean)
+    )
+  ).slice(0, 4);
+
+  // Extract unique types from tours
+  const types = Array.from(
+    new Set(tours.map((tour) => tour.type || tour.category).filter(Boolean))
+  ).slice(0, 4);
+
   const durations = ["1-3 days", "4-7 days", "8+ days"];
 
   const nextSlide = () => {
@@ -39,38 +66,16 @@ export const Hero = () => {
     setActiveIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
-  const tourCategories = [
-    {
-      id: 1,
-      name: "Bondi Beach",
-      image: "/images/cartImg(1).jpg",
-      description: "Iconic Australian beach with city views",
-    },
-    {
-      id: 2,
-      name: "Copacabana Beach",
-      image: "/images/cartImg(2).jpg",
-      description: "Famous Brazilian beach with vibrant culture",
-    },
-    {
-      id: 3,
-      name: "Maldives Beach",
-      image: "/images/cartImg(3).jpg",
-      description: "Paradise islands with crystal clear waters",
-    },
-    {
-      id: 4,
-      name: "Maldives Beach",
-      image: "/images/cartImg(4).jpg",
-      description: "Luxury beach resorts and white sand",
-    },
-    {
-      id: 5,
-      name: "Boulders Beach",
-      image: "/images/cartImg(5).jpg",
-      description: "South African beach with penguin colonies",
-    },
-  ];
+  // Use tours from backend for tour categories
+  const tourCategories = tours.slice(0, 5).map((tour, index) => ({
+    id: tour.id || index + 1,
+    name: tour.name || tour.title || `Tour ${index + 1}`,
+    image: tour.image
+      ? IMAGE_BASE_URL + tour.image
+      : `/images/cartImg(${index + 1}).jpg`,
+    description:
+      tour.description || tour.shortDescription || "Amazing tour experience",
+  }));
   const slides = [
     {
       id: 1,
@@ -267,10 +272,13 @@ export const Hero = () => {
               <p className="text-lg lg:text-xl mb-8 text-gray-200 leading-relaxed drop-shadow">
                 {description}
               </p>
-              <button className="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors flex items-center gap-3 shadow-lg focus:ring-2 focus:ring-blue-400">
+              <a
+                href="/card"
+                className="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors flex items-center gap-3 shadow-lg focus:ring-2 focus:ring-blue-400"
+              >
                 {button}
                 <HiArrowSmallRight className="w-5 h-5 text-gray-900" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -392,7 +400,7 @@ export const Hero = () => {
                         {tour.description}
                       </p>
                       <a
-                        href="#"
+                        href="/guides"
                         className="text-blue-500 hover:text-blue-700 font-medium text-sm transition-colors underline underline-offset-2"
                       >
                         Дэлгэрэнгүй
